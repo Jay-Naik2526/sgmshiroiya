@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { store } from './scroll'
+import FadeImg from './FadeImg'
 import SiteHeader from './SiteHeader'
 import { allPhotos } from './media'
 import { NAV_TREE } from './site'
@@ -178,7 +179,7 @@ export default function Home() {
           <div className="wrap">
             <article className="panel" data-r>
               <p className="eyebrow">About the school</p>
-              <img className="panel-photo" src="/img/School3.JPG" alt="The school building" loading="lazy" decoding="async" />
+              <FadeImg className="panel-photo" src="/img/School3.JPG" alt="The school building" loading="lazy" decoding="async" />
               <h2>A school built on values</h2>
               <Rule />
               <p><b>Vision.</b> To enhance and perfect the individual’s physical, mental and spiritual faculties to face boldly the challenges of life.</p>
@@ -201,7 +202,7 @@ export default function Home() {
           <div className="wrap">
             <article className="panel wide" data-r>
               <p className="eyebrow">Academics</p>
-              <img className="panel-photo" src="/img/gs2.JPG" alt="Students in class" loading="lazy" decoding="async" />
+              <FadeImg className="panel-photo" src="/img/gs2.JPG" alt="Students in class" loading="lazy" decoding="async" />
               <h2>From nursery to Class XII</h2>
               <Rule />
               <ul className="levels">
@@ -219,7 +220,7 @@ export default function Home() {
           <div className="wrap">
             <article className="panel" data-r>
               <p className="eyebrow">Facilities</p>
-              <div className="duo"><img src="/rooms/lab.webp" alt="Physics laboratory" loading="lazy" /><img src="/rooms/library.webp" alt="Library" loading="lazy" /><img src="/rooms/art.webp" alt="Art room (illustration)" loading="lazy" /></div>
+              <div className="duo"><FadeImg src="/rooms/lab.webp" alt="Physics laboratory" loading="lazy" /><FadeImg src="/rooms/library.webp" alt="Library" loading="lazy" /><FadeImg src="/rooms/art.webp" alt="Art room (illustration)" loading="lazy" /></div>
               <h2>Rooms built for learning</h2>
               <Rule />
               <ul className="rooms-list">
@@ -235,7 +236,7 @@ export default function Home() {
           <div className="wrap">
             <article className="panel" data-r>
               <p className="eyebrow">Campus life</p>
-              <img className="panel-photo" src="/rooms/playground.webp" alt="The school field" loading="lazy" decoding="async" />
+              <FadeImg className="panel-photo" src="/rooms/playground.webp" alt="The school field" loading="lazy" decoding="async" />
               <h2>A field, four stands and a full calendar</h2>
               <Rule />
               <p>Four coloured seating stands look across the field, where the school plays and gathers for its events.</p>
@@ -299,7 +300,7 @@ export default function Home() {
           </div>
           {[MOM_A, MOM_B].map((row, r) => (
             <div className={'marquee' + (r ? ' rev' : '')} key={r}>
-              <div className="track">{[...row, ...row].map((src, i) => <img key={i} src={src} alt="" loading="lazy" decoding="async" />)}</div>
+              <div className="track">{[...row, ...row].map((src, i) => <FadeImg key={i} src={src} alt="" loading="lazy" decoding="async" />)}</div>
             </div>
           ))}
         </section>

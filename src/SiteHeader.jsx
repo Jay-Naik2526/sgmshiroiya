@@ -1,6 +1,7 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { NAV_TREE, TOP_LINKS } from './site'
+const Search = lazy(() => import('./Search'))
 
 export default function SiteHeader({ solid = true }) {
   const [open, setOpen] = useState(null)   // desktop dropdown
@@ -8,6 +9,11 @@ export default function SiteHeader({ solid = true }) {
   const [exp, setExp] = useState(null)     // mobile expanded group
   const loc = useLocation(), bar = useRef()
   const [hide, setHide] = useState(false)
+  const [find, setFind] = useState(false)
+  useEffect(() => {
+    const k = (e) => { if ((e.key === '/' && !/INPUT|TEXTAREA/.test(document.activeElement?.tagName)) || ((e.metaKey || e.ctrlKey) && e.key === 'k')) { e.preventDefault(); setFind(true) } }
+    addEventListener('keydown', k); return () => removeEventListener('keydown', k)
+  }, [])
   useEffect(() => {
     let last = window.scrollY
     const f = () => { const y = window.scrollY; setHide(y > 160 && y > last + 4 ? true : y < last - 4 ? false : hide); last = y }
@@ -41,6 +47,9 @@ export default function SiteHeader({ solid = true }) {
           {TOP_LINKS.map((l) => <Link key={l.to} to={l.to}>{l.label}</Link>)}
           <Link className="cta-link" to="/page/admission_policy">Admissions</Link>
         </nav>
+        <button className="find" aria-label="Search the site" onClick={() => setFind(true)}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+        </button>
         <button className="burger" aria-label={menu ? 'Close menu' : 'Open menu'} aria-expanded={menu} onClick={() => setMenu(!menu)}><i /><i /></button>
       </header>
       <div className={'sheet' + (menu ? ' open' : '')} aria-hidden={!menu}>
@@ -58,6 +67,7 @@ export default function SiteHeader({ solid = true }) {
           <Link to="/page/admission_policy" tabIndex={menu ? 0 : -1} className="s-cta">Admissions</Link>
         </div>
       </div>
+      {find && <Suspense fallback={null}><Search onClose={() => setFind(false)} /></Suspense>}
     </>
   )
 }

@@ -2,6 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import pages from './pages.json'
 import dims from './dims.json'
+import vids from './videos.json'
+import vtitles from './videoTitles.json'
+import FadeImg from './FadeImg'
 import SiteHeader from './SiteHeader'
 import { GROUP_OF, BANNERS, ORIGINAL } from './site'
 import { SCHOOL } from './data'
@@ -54,7 +57,7 @@ function Lightbox({ list, caps, i, set, opener }) {
     <div className="lb" ref={box} role="dialog" aria-modal="true" aria-label="Photo viewer" onClick={() => set(null)}
       onTouchStart={(e) => { touch.current = e.touches[0].clientX }}
       onTouchEnd={(e) => { if (touch.current == null) return; const dx = e.changedTouches[0].clientX - touch.current; touch.current = null; if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1) }}>
-      <img src={list[i]} alt={cap || `Photo ${i + 1} of ${n}`} onClick={(e) => e.stopPropagation()} />
+      <FadeImg key={list[i]} src={list[i]} alt={cap || `Photo ${i + 1} of ${n}`} onClick={(e) => e.stopPropagation()} />
       <button ref={closeRef} className="lb-x" aria-label="Close" onClick={() => set(null)}>×</button>
       <button className="lb-n prev" aria-label="Previous photo" onClick={(e) => { e.stopPropagation(); go(-1) }}>‹</button>
       <button className="lb-n next" aria-label="Next photo" onClick={(e) => { e.stopPropagation(); go(1) }}>›</button>
@@ -65,32 +68,74 @@ function Lightbox({ list, caps, i, set, opener }) {
 
 function Img({ src, alt = '' }) {
   const d = dims[src]
-  return <img src={thumb(src)} alt={alt} width={d?.[0]} height={d?.[1]} loading="lazy" decoding="async" />
+  return <FadeImg src={thumb(src)} alt={alt} width={d?.[0]} height={d?.[1]} loading="lazy" decoding="async" />
+}
+
+const PAGE = 24
+function More({ shown, total, onMore, what = 'photos' }) {
+  if (shown >= total) return null
+  return <p className="more-wrap"><button className="more-btn" onClick={onMore}>Show more {what} <span>{total - shown} left</span></button></p>
 }
 
 function Gallery({ s, onOpen, name }) {
+  const [n, setN] = useState(PAGE)
   if (s.length <= 2) {   // posters (toppers, notices) show large and in full
-    return <div className="posters">{s.map((src, i) => <button key={i} onClick={(e) => onOpen(src, e.currentTarget)} aria-label={`Open ${name} image ${i + 1} full size`}><img src={src} alt="" loading="lazy" decoding="async" /></button>)}</div>
+    return <div className="posters">{s.map((src, i) => <button key={i} onClick={(e) => onOpen(src, e.currentTarget)} aria-label={`Open ${name} image ${i + 1} full size`}><FadeImg src={src} alt="" loading="lazy" decoding="async" /></button>)}</div>
   }
   return (
-    <div className="gal">
-      {s.map((src, i) => (
-        <button key={i} onClick={(e) => onOpen(src, e.currentTarget)} aria-label={`Open photo ${i + 1} of ${s.length}`}><Img src={src} /></button>
-      ))}
-    </div>
+    <>
+      <div className="gal">
+        {s.slice(0, n).map((src, i) => (
+          <button key={src} onClick={(e) => onOpen(src, e.currentTarget)} aria-label={`Open photo ${i + 1} of ${s.length}`}><Img src={src} /></button>
+        ))}
+      </div>
+      <More shown={n} total={s.length} onMore={() => setN(n + PAGE * 2)} />
+    </>
   )
 }
 
 function Figs({ f, onOpen }) {
+  const [n, setN] = useState(PAGE)
   return (
-    <div className="gal figs">
-      {f.map((x, i) => (
-        <figure key={i}>
-          <button onClick={(e) => onOpen(x.s, e.currentTarget)} aria-label={x.c || `Open photo ${i + 1}`}><Img src={x.s} alt={x.c || ''} /></button>
-          {x.c && <figcaption>{x.c.replace(/^[:\s"“]+|[:\s"”]+$/g, '')}</figcaption>}
-        </figure>
-      ))}
-    </div>
+    <>
+      <div className="gal figs">
+        {f.slice(0, n).map((x, i) => (
+          <figure key={x.s}>
+            <button onClick={(e) => onOpen(x.s, e.currentTarget)} aria-label={x.c || `Open photo ${i + 1}`}><Img src={x.s} alt={x.c || ''} /></button>
+            {x.c && <figcaption>{x.c.replace(/^[:\s"“]+|[:\s"”]+$/g, '')}</figcaption>}
+          </figure>
+        ))}
+      </div>
+      <More shown={n} total={f.length} onMore={() => setN(n + PAGE * 2)} />
+    </>
+  )
+}
+
+function Videos({ slug }) {
+  const list = vids[slug] || []
+  const [on, setOn] = useState(null), [n, setN] = useState(9)
+  if (!list.length) return null
+  return (
+    <section id="videos" className="videos" aria-label="Videos">
+      <h2>Videos</h2>
+      <div className="vgrid">
+        {list.slice(0, n).map((u) => {
+          const id = u.split('/embed/')[1].split('?')[0], title = vtitles[id] || 'School video'
+          return (
+            <figure key={id} className="vid">
+              {on === id
+                ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
+                : <button onClick={() => setOn(id)} aria-label={`Play video: ${title}`}>
+                    <FadeImg src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
+                    <i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></i>
+                  </button>}
+              <figcaption>{title}</figcaption>
+            </figure>
+          )
+        })}
+      </div>
+      <More shown={n} total={list.length} onMore={() => setN(n + 9)} what="videos" />
+    </section>
   )
 }
 
@@ -105,10 +150,10 @@ function Awards({ years, onOpen }) {
             {y.groups.map((g, i) => (
               <article key={i} className="stream">
                 <h3>{g.label}</h3>
-                {g.posters.map((src) => <button key={src} className="poster" onClick={(e) => onOpen(src, e.currentTarget)} aria-label={`Open ${g.label} ${y.year} poster full size`}><img src={thumb(src)} alt={`${g.label} rankers ${y.year}`} width={dims[src]?.[0]} height={dims[src]?.[1]} loading="lazy" decoding="async" /></button>)}
+                {g.posters.map((src) => <button key={src} className="poster" onClick={(e) => onOpen(src, e.currentTarget)} aria-label={`Open ${g.label} ${y.year} poster full size`}><FadeImg src={thumb(src)} alt={`${g.label} rankers ${y.year}`} width={dims[src]?.[0]} height={dims[src]?.[1]} loading="lazy" decoding="async" /></button>)}
                 {g.people.map((p, j) => (
                   <figure key={j}>
-                    <button onClick={(e) => onOpen(p.s, e.currentTarget)} aria-label={`Open photo of ${p.c}`}><img src={thumb(p.s)} alt={p.c} width={dims[p.s]?.[0]} height={dims[p.s]?.[1]} loading="lazy" decoding="async" /></button>
+                    <button onClick={(e) => onOpen(p.s, e.currentTarget)} aria-label={`Open photo of ${p.c}`}><FadeImg src={thumb(p.s)} alt={p.c} width={dims[p.s]?.[0]} height={dims[p.s]?.[1]} loading="lazy" decoding="async" /></button>
                     <figcaption>{p.c}</figcaption>
                   </figure>
                 ))}
@@ -169,7 +214,7 @@ export default function PageView() {
       <a className="skip" href="#content">Skip to content</a>
       <SiteHeader solid />
       <div className="banner">
-        <img ref={bannerImg} className="banner-img" src={(!NO_BANNER_PHOTO.has(slug) && pagePhoto(slug)) || BANNERS[group?.label] || '/img/School1.JPG'} alt="" decoding="async" />
+        <img ref={(el) => { bannerImg.current = el; if (el && el.complete && el.naturalWidth) el.classList.add('on') }} onLoad={(e) => e.currentTarget.classList.add('on')} className="banner-img fx" src={(!NO_BANNER_PHOTO.has(slug) && pagePhoto(slug)) || BANNERS[group?.label] || '/img/School1.JPG'} alt="" decoding="async" />
         <div className="banner-in">
           <p className="crumbs"><Link to="/">Home</Link>{group && <> <span aria-hidden="true">/</span> <Link to={group.to}>{group.label}</Link></>}</p>
           <h1>{title}</h1>
@@ -209,6 +254,7 @@ export default function PageView() {
               default: return null
             }
           })}
+          <Videos slug={slug} />
           {slug === 'contact_us' && <p><a className="btn primary" href={'mailto:' + SCHOOL.email}>Email the school</a></p>}
         </main>
       </div>

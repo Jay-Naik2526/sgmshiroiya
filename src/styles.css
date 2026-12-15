@@ -417,3 +417,50 @@ main { position: relative; z-index: 2; }
 .tbl th:first-child { min-width: 4.5rem; white-space: nowrap; }
 .streams { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .streams { grid-template-columns: repeat(auto-fit, minmax(min(100%, 176px), 1fr)); gap: 14px; } .stream { padding: 10px; }
+
+/* images fade in once loaded */
+.fx { opacity: 0; transition: opacity .6s var(--ease); }
+.fx.on { opacity: 1; }
+.gal img.fx { transition: opacity .6s var(--ease), transform .5s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .fx { opacity: 1; transition: none; } }
+
+/* header search */
+.find { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; margin-left: auto; margin-right: 8px; color: var(--ink); background: var(--paper); border: 1px solid var(--line); transition: background-color .2s; }
+.find:hover { background: var(--paper-2); }
+@media (min-width: 980px) { .links { margin-left: auto; } .find { margin-left: 8px; margin-right: 0; } }
+.srch { position: fixed; inset: 0; z-index: 200; background: rgba(35,29,24,.5); display: flex; justify-content: center; align-items: flex-start; padding: 12vh 16px 16px; animation: srch-in .2s var(--ease); }
+@keyframes srch-in { from { opacity: 0; } }
+.srch-box { width: min(640px, 100%); background: var(--paper); border-radius: 16px; border: 1px solid var(--line); overflow: hidden; box-shadow: 0 18px 50px rgba(35,29,24,.28); animation: srch-up .25s var(--ease); }
+@keyframes srch-up { from { transform: translateY(10px); opacity: 0; } }
+.srch-in { display: flex; align-items: center; gap: 12px; padding: 0 16px; border-bottom: 1px solid var(--line); color: var(--ink-2); }
+.srch-in input { flex: 1; min-width: 0; border: 0; background: none; font: inherit; font-size: 1.05rem; color: var(--ink); padding: 18px 0; outline: none; }
+.srch-in button { font-size: .75rem; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); color: var(--ink-2); }
+.srch ul { list-style: none; margin: 0; padding: 8px; max-height: min(60vh, 460px); overflow-y: auto; }
+.srch li a { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 10px 12px; border-radius: 10px; text-decoration: none; color: var(--ink); }
+.srch li a.on { background: var(--paper-2); }
+.srch li b { font-weight: 500; }
+.srch li small { color: var(--ink-2); font-size: .78rem; align-self: center; }
+.srch li span { grid-column: 1 / -1; font-size: .86rem; color: var(--ink-2); line-height: 1.4; }
+.srch-none, .srch-hint { padding: 14px 12px; color: var(--ink-2); font-size: .92rem; }
+
+/* paging and videos */
+.more-wrap { margin: 8px 0 0; display: flex; justify-content: center; }
+.more-btn { padding: 12px 22px; border-radius: 12px; border: 1px solid var(--line); background: var(--paper); font-weight: 500; transition: background-color .2s; }
+.more-btn:hover { background: var(--paper-2); }
+.more-btn span { color: var(--ink-2); font-weight: 400; margin-left: 6px; font-size: .88rem; }
+.videos { margin-top: 48px; display: grid; gap: 16px; }
+.videos h2 { margin: 0; }
+.vgrid { display: grid; gap: 18px 14px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); }
+.vid { margin: 0; display: grid; gap: 8px; align-content: start; }
+.vid button, .vid iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; display: block; position: relative; overflow: hidden; padding: 0; background: var(--paper-2); }
+.vid img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vid button i { position: absolute; inset: 0; display: grid; place-items: center; color: #fff; }
+.vid button i svg { width: 52px; height: 52px; padding: 15px 12px 15px 18px; border-radius: 50%; background: rgba(123,33,80,.92); transition: transform .25s var(--ease); }
+.vid button:hover i svg { transform: scale(1.08); }
+.vid figcaption { font-size: .88rem; line-height: 1.35; color: var(--ink); }
+.links a, .links .dd > button { white-space: nowrap; }
+@media (min-width: 980px) and (max-width: 1180px) {
+  .links { gap: 0; }
+  .links a, .links .dd > button { padding-inline: 8px; font-size: .9rem; }
+  .brand small { display: none; }
+}
