@@ -133,9 +133,10 @@ export default function Home() {
     return () => { cancelAnimationFrame(raf); l.destroy(); removeEventListener('resize', measure); removeEventListener('pointermove', onMove); clearTimeout(t) }
   }, [])
 
+  useEffect(() => { document.getElementById('boot')?.remove() }, [])
   useEffect(() => { document.body.classList.toggle('lock', !ready); return () => document.body.classList.remove('lock') }, [ready])
   useEffect(() => { if (!gl) setReady(true) }, [gl])
-  useEffect(() => { const t = setTimeout(() => setReady(true), 7000); return () => clearTimeout(t) }, [])
+  useEffect(() => { const t = setTimeout(() => setReady(true), 30000); return () => clearTimeout(t) }, [])
 
   const go = (id) => {
     const el = document.getElementById(id)

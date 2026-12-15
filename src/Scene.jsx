@@ -28,6 +28,10 @@ const SUN_DAY = new THREE.Color('#fff1d6'), SUN_EVE = new THREE.Color('#ffb067')
 const SKY_TOP_DAY = new THREE.Color('#4f8fe0'), SKY_HOR_DAY = new THREE.Color('#d6e8f7')
 const SKY_TOP_EVE = new THREE.Color('#3a4a86'), SKY_HOR_EVE = new THREE.Color('#f2cba0')
 
+// the loader stays up until every texture is in and a few frames have really been drawn
+let texturesDone = false
+THREE.DefaultLoadingManager.onLoad = () => { texturesDone = true }
+
 function useTextures(mobile) {
   const gl = useThree((s) => s.gl)
   return useMemo(() => {
@@ -255,8 +259,10 @@ function Rig({ onReady }) {
   const tex = useTextures(mobile)
   const sun = useRef(), hemi = useRef(), sky = useRef(), cur = useRef(0), look = useRef({ v: new THREE.Vector3(), init: false })
   const tmp = useMemo(() => ({ p: new THREE.Vector3(), l: new THREE.Vector3(), c: new THREE.Color() }), [])
-  useEffect(() => { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.fog = new THREE.FogExp2('#d6e8f7', 0.0042); onReady?.() }, [])
+  useEffect(() => { gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.toneMapping = THREE.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05; scene.fog = new THREE.FogExp2('#d6e8f7', 0.0042); }, [])
+  const frames = useRef(0), told = useRef(false)
   useFrame(({ clock }, dt) => {
+    if (!told.current && texturesDone && ++frames.current > 4) { told.current = true; onReady?.() }
     const t = store.stop
     const prev = cur.current
     // critically-damped follow: the camera eases toward the scroll position instead of snapping to it
@@ -323,7 +329,7 @@ function Rig({ onReady }) {
 export default function Scene({ onReady }) {
   const mobile = typeof window !== 'undefined' && window.innerWidth < 800
   return (
-    <Canvas shadows dpr={[1, mobile ? 1.5 : 2]} camera={{ fov: 40, near: 0.5, far: 900, position: CAM[0] }}
+    <Canvas shadows dpr={[1, 1.5]} camera={{ fov: 40, near: 0.5, far: 900, position: CAM[0] }}
       gl={{ antialias: true, powerPreference: 'high-performance', alpha: false }} aria-hidden="true">
       <Rig onReady={onReady} />
     </Canvas>

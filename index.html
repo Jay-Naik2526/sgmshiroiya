@@ -7,9 +7,23 @@
     <meta name="description" content="SGM Shiroiya English School, Navsari. CBSE school from Nursery to XII. Moulding the Global Citizens since 1996." />
     <link rel="icon" href="/img/logo.gif" />
     <title>SGM Shiroiya English School, Navsari</title>
+    <link rel="preload" as="image" href="/model/elevation_m.webp" type="image/webp" media="(max-width: 799px)" />
+    <link rel="preload" as="image" href="/model/elevation.webp" type="image/webp" media="(min-width: 800px)" />
+    <link rel="preload" as="image" href="/model/grass.webp" type="image/webp" />
+    <link rel="preload" as="image" href="/model/paving.webp" type="image/webp" />
+    <style>
+      #boot { position: fixed; inset: 0; z-index: 100; background: #f7f2e8; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; font-family: Georgia, serif; color: #231d18; }
+      #boot img { border-radius: 50%; width: 72px; height: 72px; }
+      #boot p { margin: 0; font-size: 1.15rem; }
+      #boot i { width: 112px; height: 2px; background: #e3d9c4; position: relative; overflow: hidden; display: block; }
+      #boot i::after { content: ''; position: absolute; inset: 0; background: #7b2150; transform: translateX(-100%); animation: bootload 1.2s ease-in-out infinite; }
+      @keyframes bootload { to { transform: translateX(100%); } }
+    </style>
   </head>
   <body>
+    <div id="boot" aria-hidden="true"><img src="/img/logo.gif" alt="" width="72" height="72" /><p>SGM Shiroiya English School</p><i></i></div>
     <div id="root"></div>
+    <script>if (location.pathname !== '/') document.getElementById('boot').remove()</script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
