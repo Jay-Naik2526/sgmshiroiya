@@ -213,6 +213,7 @@ export default function PageView() {
               case 'h': if (GAL_PAGES.has(slug) && !['gallery', 'figs', 'img'].includes(page.blocks[i + 1]?.t)) return null; return b.l <= 2 ? <h2 key={i}>{b.x}</h2> : <h3 key={i}>{b.x}</h3>
               case 'p': return chunk(b.x).map((t, j) => <p key={i + '-' + j} className={i === firstP && j === 0 ? 'lead' : undefined}>{linkify(t)}</p>)
               case 'awards': return <Awards key={i} years={b.years} onOpen={open} />
+              case 'portrait': return <figure key={i} className="portrait"><FadeImg src={b.s} alt={`${b.c}, ${b.r}`} width="209" height="206" /><figcaption><b>{b.c}</b><span>{b.r}</span></figcaption></figure>
               case 'note': return <p key={i} className="note" role="note">{b.x}</p>
               case 'ilink': return <p key={i}><Link className="more-link" to={b.h}>{b.x} →</Link></p>
               case 'stats': return <dl key={i} className="stats">{b.f.map(([n, t]) => <div key={n}><dt>{n}</dt><dd>{t}</dd></div>)}</dl>

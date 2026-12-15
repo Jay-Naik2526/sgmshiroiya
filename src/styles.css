@@ -475,3 +475,11 @@ main { position: relative; z-index: 2; }
 .site-foot.big { grid-template-columns: minmax(0, 1fr); }
 .site-foot .map { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
 html, body { overflow-x: clip; }
+
+.portrait { margin: 0; display: flex; align-items: center; gap: 16px; }
+.portrait img { width: 112px; height: 112px; object-fit: cover; object-position: top; border-radius: 16px; flex: none; }
+.portrait b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.15rem; }
+.portrait span { color: var(--ink-2); font-size: .92rem; }
+.quote { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.quote-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; object-position: top; grid-row: span 2; }
+.quote blockquote, .quote figcaption { grid-column: 2; }

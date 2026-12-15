@@ -190,7 +190,7 @@ export default function Home() {
                 {FACTS.map((f) => <div key={f.n}><dt>{f.n}</dt><dd>{f.t}</dd></div>)}
               </dl>
               <figure className="quote">
-                <blockquote>One becomes what one thinks and does.</blockquote>
+                <FadeImg className="quote-photo" src="/img/principal.jpg" alt="Joy Thaliyachira K, founder and principal" width="64" height="64" /><blockquote>One becomes what one thinks and does.</blockquote>
                 <figcaption>Joy Thaliyachira K, founder and trustee</figcaption>
               </figure>
               <p className="more"><Link to="/page/about">Read about the school</Link></p>
