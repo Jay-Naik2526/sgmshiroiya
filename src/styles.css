@@ -464,3 +464,14 @@ main { position: relative; z-index: 2; }
   .links a, .links .dd > button { padding-inline: 8px; font-size: .9rem; }
   .brand small { display: none; }
 }
+
+.vhome { padding: 56px 0 24px; background: var(--paper); position: relative; z-index: 2; }
+.vhome .vwrap { max-width: 1100px; margin: 24px auto 0; padding-inline: var(--gut); }
+.vhome .vgrid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); }
+.bar:not(.solid) .brand small { color: var(--ink); font-weight: 500; }
+.brand small { font-size: .78rem; }
+.bar:not(.solid) .brand b { color: var(--ink); }
+
+.site-foot.big { grid-template-columns: minmax(0, 1fr); }
+.site-foot .map { grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); }
+html, body { overflow-x: clip; }

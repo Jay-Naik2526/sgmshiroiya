@@ -21,7 +21,7 @@ export const NAV_TREE = [
     ['sports', 'Sports'], ['club', 'Clubs'],
   ] },
   { label: 'Galleries', to: '/page/events_gallery', items: [
-    ['events_gallery', 'Events gallery'], ['awards_gallery', 'Awards gallery'], ['aluna_gallery', 'Aluna festival'], ['sports_gallery', 'Sports gallery'], ['science_gallery', 'Science gallery'], ['teachers_gallery', 'Teachers gallery'], ['installation_gallery', 'Installation gallery'], ['news_of_month', 'News of the month'], ['whats_new', 'What’s new'],
+    ['events_gallery', 'Events gallery'], ['videos', 'Videos'], ['awards_gallery', 'Awards gallery'], ['aluna_gallery', 'Aluna festival'], ['sports_gallery', 'Sports gallery'], ['science_gallery', 'Science gallery'], ['teachers_gallery', 'Teachers gallery'], ['installation_gallery', 'Installation gallery'], ['news_of_month', 'News of the month'], ['whats_new', 'What’s new'],
   ] },
   { label: 'CBSE events', to: '/page/holidays', items: [['holidays', 'FIT India movement'], ['water', 'Water conservation']] },
 ]

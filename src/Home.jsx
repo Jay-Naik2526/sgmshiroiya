@@ -2,6 +2,8 @@ import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
 import { store } from './scroll'
 import FadeImg from './FadeImg'
+import Videos from './Videos'
+import vids from './videos.json'
 import SiteHeader from './SiteHeader'
 import { allPhotos } from './media'
 import { NAV_TREE } from './site'
@@ -303,6 +305,14 @@ export default function Home() {
               <div className="track">{[...row, ...row].map((src, i) => <FadeImg key={i} src={src} alt="" loading="lazy" decoding="async" />)}</div>
             </div>
           ))}
+        </section>
+        <section className="vhome" aria-label="Videos">
+          <div className="moments-head">
+            <p className="eyebrow">Videos</p>
+            <h2>The school on video</h2>
+            <p className="more"><Link to="/page/videos">All {vids.videos.length} videos</Link></p>
+          </div>
+          <div className="vwrap"><Videos list={vids.videos} step={3} more={false} /></div>
         </section>
       </main>
       <footer className="site-foot big">

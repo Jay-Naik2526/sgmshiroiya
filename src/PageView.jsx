@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import pages from './pages.json'
 import dims from './dims.json'
 import vids from './videos.json'
-import vtitles from './videoTitles.json'
+import Videos from './Videos'
 import FadeImg from './FadeImg'
 import SiteHeader from './SiteHeader'
 import { GROUP_OF, BANNERS, ORIGINAL } from './site'
@@ -111,34 +111,6 @@ function Figs({ f, onOpen }) {
   )
 }
 
-function Videos({ slug }) {
-  const list = vids[slug] || []
-  const [on, setOn] = useState(null), [n, setN] = useState(9)
-  if (!list.length) return null
-  return (
-    <section id="videos" className="videos" aria-label="Videos">
-      <h2>Videos</h2>
-      <div className="vgrid">
-        {list.slice(0, n).map((u) => {
-          const id = u.split('/embed/')[1].split('?')[0], title = vtitles[id] || 'School video'
-          return (
-            <figure key={id} className="vid">
-              {on === id
-                ? <iframe src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`} title={title} allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen />
-                : <button onClick={() => setOn(id)} aria-label={`Play video: ${title}`}>
-                    <FadeImg src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" loading="lazy" decoding="async" width="480" height="360" />
-                    <i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg></i>
-                  </button>}
-              <figcaption>{title}</figcaption>
-            </figure>
-          )
-        })}
-      </div>
-      <More shown={n} total={list.length} onMore={() => setN(n + 9)} what="videos" />
-    </section>
-  )
-}
-
 function Awards({ years, onOpen }) {
   return (
     <div className="awards">
@@ -235,6 +207,7 @@ export default function PageView() {
           </>
         )}
         <main id="content" className="prose" tabIndex={-1}>
+          {slug !== 'videos' && vids[slug]?.length > 0 && <p><Link className="more-link" to="/page/videos">Watch {vids[slug].length} video{vids[slug].length > 1 ? 's' : ''} from the school →</Link></p>}
           {page.blocks.map((b, i) => {
             switch (b.t) {
               case 'h': if (GAL_PAGES.has(slug) && !['gallery', 'figs', 'img'].includes(page.blocks[i + 1]?.t)) return null; return b.l <= 2 ? <h2 key={i}>{b.x}</h2> : <h3 key={i}>{b.x}</h3>
@@ -254,7 +227,7 @@ export default function PageView() {
               default: return null
             }
           })}
-          <Videos slug={slug} />
+          {slug === 'videos' && <Videos list={vids.videos} />}
           {slug === 'contact_us' && <p><a className="btn primary" href={'mailto:' + SCHOOL.email}>Email the school</a></p>}
         </main>
       </div>
